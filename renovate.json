@@ -21,7 +21,7 @@
   "branchConcurrentLimit": 0,
   "rebaseWhen": "auto",
   "constraints": {
-    "npm": "^11"
+    "npm": "^12.0.0"
   },
   "postUpdateOptions": [
     "gomodTidy",
