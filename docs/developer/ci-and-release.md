@@ -179,14 +179,20 @@ it.
 with the `conventionalcommits` preset; `@semantic-release/release-notes-generator` loading
 [`hack/changelog-config.mjs`](../../hack/changelog-config.mjs), which hands
 [`.github/release-template.hbs`](../../.github/release-template.hbs) to the preset as the footer
-of its notes, its `{{version}}` filled in — `package.json` overrides the generator's
-`conventional-changelog-writer` 8 with the pinned 9 that the `conventionalcommits` 10 preset
-renders through, and `release-tooling` fails once the generator asks for that major itself, so
-the override is removed rather than forgotten; `@semantic-release/github`
+of its notes, its `{{version}}` filled in; `@semantic-release/github`
 with success and fail comments and released labels off; `@semantic-release/git` committing
 `.github/badges/coverage.json` as `chore(release): <version> [skip ci]` with the notes in the body.
 The version follows the Conventional Commits since the last tag — a `!` or a `BREAKING CHANGE:`
 footer is a major ([conventions.md](conventions.md)).
+
+`package.json` pins `semantic-release`, `@semantic-release/git`, `@semantic-release/github` and
+the `conventionalcommits` preset, never the commit analyzer, the notes generator or
+`conventional-changelog-writer`: semantic-release loads its plugins from the project root, so a
+root pin shadows the versions it brings. Those are `@semantic-release/commit-analyzer`
+14.0.0-beta.5 and `@semantic-release/release-notes-generator` 15.0.0-beta.4 with writer 9.3.0,
+the writer the `conventionalcommits` 10 preset renders through; a root pin of generator 14 loads
+writer 8, and `release-tooling` fails on it ([ADR 0010](../adr/0010-a-check-is-not-a-check-until-it-has-failed-on-purpose.md)
+amendment of 2026-12-07). `npm ls conventional-changelog-writer --all` shows one version.
 
 The release-notes template states that a release is cut only after "unit, integration and E2E
 tests" went green; with `e2e-tests` in `needs:`, that is what the workflow enforces.
@@ -243,6 +249,12 @@ when the job ends.
   `main`](#what-reaches-main)), not in a Renovate run. **npm has no rule**,
   so the release tooling in `package.json` — which runs in the release job with the app token —
   waits for a human at every update type.
+- **Lock files are written with npm 11** (`constraints.npm: "^11"`), the npm that Node 26 ships and
+  the release jobs run. Without it Renovate installs the newest npm; npm 12's default
+  `allow-remote=none` refuses the registry tarball of any package that declares
+  `bundleDependencies` under `--package-lock-only` (npm/cli#9800), and `semantic-release` 26 brings
+  `npm` 12 itself, which does. The semantic-release 26 pull request kept the old
+  `package-lock.json` for that reason (`EALLOWREMOTE`), and `npm ci` refused it.
 - **`rebaseWhen: "auto"`**: an automerge branch that fell behind `main` is rebuilt in the next
   run — by then it is red or pending, since a green one has merged; a branch that waits for a
   human, or that a human pushed to, is rebuilt only when it conflicts. A red `main` fixed during

@@ -20,6 +20,9 @@
   "prHourlyLimit": 0,
   "branchConcurrentLimit": 0,
   "rebaseWhen": "auto",
+  "constraints": {
+    "npm": "^11"
+  },
   "postUpdateOptions": [
     "gomodTidy",
     "gomodUpdateImportPaths"

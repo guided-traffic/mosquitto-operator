@@ -71,6 +71,19 @@ writer's major: with its installed `package.json` edited to `^9.0.0`, `FAIL:
 which the pinned 9.3.0 satisfies - remove the override from package.json`. Restored, `OK: release
 tooling renders release notes`.
 
+**Amended 2026-12-07 — the bridge is gone, and the second guard failed on purpose once more.**
+`semantic-release` 26.0.1 brings `@semantic-release/release-notes-generator` 15.0.0-beta.4 with
+`conventional-changelog-writer` 9.3.0 and `@semantic-release/commit-analyzer` 14.0.0-beta.5;
+`package.json` pins neither plugin nor the writer any more and carries no override, so the tree
+holds one writer (`npm ls conventional-changelog-writer --all`), and the check that failed once
+the generator asked for the pinned writer's major is removed with the override it guarded. On
+darwin/arm64 with node 26.13.0 and npm 11.21.3: `OK: release tooling renders release notes`,
+`generateNotes -> 1450 chars`, the length of 2026-09-01. Broken on purpose, in a copy under `tmp/`
+with `@semantic-release/release-notes-generator` 14.1.1 pinned at the root again, which shadows
+the generator `semantic-release` brings and loads writer 8.4.0: exit 1, `FAIL: generateNotes threw
+- the release-notes-generator/preset/writer set is broken`, `Missing helper:
+"conventional-changelog-conventionalcommits requires conventional-changelog-writer@9 or newer`.
+
 **Open / not verified:** ~~no job of this pipeline has been observed executing on GitHub~~
 *(amended 2026-10-05: the release workflow has run on every push to `main` and built
 `v0.1.0` to `v0.1.8`; the individual guard steps were not inspected run by run).* The reproductions

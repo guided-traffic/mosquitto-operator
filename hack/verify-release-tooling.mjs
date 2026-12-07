@@ -14,10 +14,12 @@
 // notes with the installed writer - so an incompatible bump goes red in PR CI
 // instead of on main.
 //
-// That pair is how the tree runs today: package.json overrides the writer of
-// release-notes-generator 14 with the writer@9 it pins (see
-// hack/changelog-config.mjs). Without the override the 10.x preset renders through
-// writer@8 to its header and empty sections, which this script fails on.
+// The two plugins are not pinned in package.json: they are the versions
+// semantic-release itself depends on (release-notes-generator 15 brings writer@9),
+// hoisted to the root node_modules, which is where both this script and
+// semantic-release load them from. A root pin of either shadows them; a root pin
+// of release-notes-generator 14 renders the 10.x preset through writer@8 to its
+// header and empty sections, which this script fails on.
 //
 // Run via: make test-release-tooling (CI: the release-tooling job).
 
@@ -71,43 +73,6 @@ function pluginConfigFrom(releaserc, pluginName) {
 }
 
 const releaserc = JSON.parse(await readFile(RELEASERC_URL, "utf8"));
-
-// Step 0: the writer override in package.json is a bridge, not a pin to keep.
-// The generator asks for conventional-changelog-writer 8, the preset renders only
-// through 9. Once the generator itself asks for the major the pinned writer has,
-// the override does nothing but hide that, and it goes. Only a caret range is
-// read; anything else is reported rather than guessed at.
-const pkg = JSON.parse(
-  await readFile(new URL("../package.json", import.meta.url), "utf8"),
-);
-const writerOverride =
-  pkg.overrides?.["@semantic-release/release-notes-generator"]?.[
-    "conventional-changelog-writer"
-  ];
-if (writerOverride) {
-  const generatorPkg = JSON.parse(
-    await readFile(
-      new URL(
-        "../node_modules/@semantic-release/release-notes-generator/package.json",
-        import.meta.url,
-      ),
-      "utf8",
-    ),
-  );
-  const asked = generatorPkg.dependencies?.["conventional-changelog-writer"] ?? "";
-  const pinned = pkg.devDependencies?.["conventional-changelog-writer"] ?? "";
-  const askedMajor = /^\^(\d+)\./.exec(asked)?.[1];
-  if (askedMajor === undefined) {
-    fail(
-      `@semantic-release/release-notes-generator ${generatorPkg.version} asks for conventional-changelog-writer "${asked}", which this check cannot read - decide by hand whether the override in package.json is still needed`,
-    );
-  }
-  if (askedMajor === pinned.split(".")[0]) {
-    fail(
-      `@semantic-release/release-notes-generator ${generatorPkg.version} asks for conventional-changelog-writer ${asked}, which the pinned ${pinned} satisfies - remove the override from package.json`,
-    );
-  }
-}
 
 const context = {
   commits: COMMITS,

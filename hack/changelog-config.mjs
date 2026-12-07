@@ -9,9 +9,9 @@
 // conventional-changelog-writer 9, whose templates are functions and which has no
 // handlebars and no mainTemplate any more. The file is therefore not compiled:
 // {{version}} is its one placeholder, replaced here, and nothing else in it is
-// interpreted. release-notes-generator 14 still asks for writer 8, so package.json
-// overrides its writer with the one it pins; writer 8 renders this preset as a
-// guard message instead of the notes.
+// interpreted. Writer 9 comes with release-notes-generator 15, the version
+// semantic-release 26 brings; writer 8 (release-notes-generator 14) renders this
+// preset as a guard message instead of the notes.
 //
 // Why a module instead of a `writerOpts` entry in .releaserc.json: .releaserc.json
 // is JSON, which can neither read a file nor hold a function. Inlining the footer
