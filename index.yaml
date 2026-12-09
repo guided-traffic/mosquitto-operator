@@ -2,8 +2,31 @@ apiVersion: v1
 entries:
   mosquitto-operator:
   - apiVersion: v2
+    appVersion: 0.2.29
+    created: "2026-12-09T14:02:41.566773665Z"
+    description: A Kubernetes operator that turns one Mosquitto custom resource into
+      an Eclipse Mosquitto deployment
+    digest: 61a4331326974dd8b32fb1ca4759458dd4d3288cb92dc824b74a4be0af5c5368
+    home: https://github.com/guided-traffic/mosquitto-operator
+    keywords:
+    - mosquitto
+    - mqtt
+    - broker
+    - operator
+    - kubernetes
+    maintainers:
+    - name: Guided Traffic
+      url: https://github.com/guided-traffic
+    name: mosquitto-operator
+    sources:
+    - https://github.com/guided-traffic/mosquitto-operator
+    type: application
+    urls:
+    - https://guided-traffic.github.io/mosquitto-operator/mosquitto-operator-0.2.29.tgz
+    version: 0.2.29
+  - apiVersion: v2
     appVersion: 0.2.28
-    created: "2026-12-08T13:40:06.080443793Z"
+    created: "2026-12-09T14:02:41.566148977Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: a38be5aeaa0ea9d4804e67415fae16493d3ce5345db37ed3f27ca91c6c761695
@@ -26,7 +49,7 @@ entries:
     version: 0.2.28
   - apiVersion: v2
     appVersion: 0.2.27
-    created: "2026-12-08T13:40:06.079480946Z"
+    created: "2026-12-09T14:02:41.565522605Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: f448c08dbd06f9b61ce9306e1974c981f959164bbc280991eb6effb79ac80a22
@@ -49,7 +72,7 @@ entries:
     version: 0.2.27
   - apiVersion: v2
     appVersion: 0.2.26
-    created: "2026-12-08T13:40:06.078572863Z"
+    created: "2026-12-09T14:02:41.564885052Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: eadc6a7f03a6b683b55225ea8ccd9c98affeb9722ee3528526b02899de593ec2
@@ -72,7 +95,7 @@ entries:
     version: 0.2.26
   - apiVersion: v2
     appVersion: 0.2.24
-    created: "2026-12-08T13:40:06.077600318Z"
+    created: "2026-12-09T14:02:41.564260283Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: cdbe029b9c466365dd3108c3b57f9d7a3d5b6b5ce7db61fcd1c4b0e532d0aaba
@@ -95,7 +118,7 @@ entries:
     version: 0.2.24
   - apiVersion: v2
     appVersion: 0.2.23
-    created: "2026-12-08T13:40:06.076743201Z"
+    created: "2026-12-09T14:02:41.563587143Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: 5cb7665bb76cfcbd223c23ea8ff8c8bbef995c27ff93442bafa7a2e107061a31
@@ -118,7 +141,7 @@ entries:
     version: 0.2.23
   - apiVersion: v2
     appVersion: 0.2.22
-    created: "2026-12-08T13:40:06.07601633Z"
+    created: "2026-12-09T14:02:41.56290178Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: 5e2c89dfafbb70129a0276178a219b0edac6fcb5c9ef1aca5d4961313fb43b90
@@ -141,7 +164,7 @@ entries:
     version: 0.2.22
   - apiVersion: v2
     appVersion: 0.2.21
-    created: "2026-12-08T13:40:06.074821456Z"
+    created: "2026-12-09T14:02:41.562213431Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: fc656e44c720ba2edfc429e545d894ce3eb2b0d388151ed214ae36ca805ccf33
@@ -164,7 +187,7 @@ entries:
     version: 0.2.21
   - apiVersion: v2
     appVersion: 0.2.20
-    created: "2026-12-08T13:40:06.073939883Z"
+    created: "2026-12-09T14:02:41.561564658Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: 7b07cc680f307b6bc5cd0f4fa8658174b1733dc0bc0dd90203661564f3519dfc
@@ -187,7 +210,7 @@ entries:
     version: 0.2.20
   - apiVersion: v2
     appVersion: 0.2.19
-    created: "2026-12-08T13:40:06.072018518Z"
+    created: "2026-12-09T14:02:41.560238485Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: 69b8d91e5cd21a1c17b97715440ddf26b85e7025f00677b6d231270a26cdcf45
@@ -210,7 +233,7 @@ entries:
     version: 0.2.19
   - apiVersion: v2
     appVersion: 0.2.18
-    created: "2026-12-08T13:40:06.070422187Z"
+    created: "2026-12-09T14:02:41.559501274Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: 0530e4c68ea1f2e75738c12a7b53ecf02d0a22342de7464425e11ee509aac3b5
@@ -233,7 +256,7 @@ entries:
     version: 0.2.18
   - apiVersion: v2
     appVersion: 0.2.17
-    created: "2026-12-08T13:40:06.067952849Z"
+    created: "2026-12-09T14:02:41.558735509Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: 0474c778a45eb0e4f80b171f985cfb034e849cd824d7edec9882c1e15dd92d3e
@@ -256,7 +279,7 @@ entries:
     version: 0.2.17
   - apiVersion: v2
     appVersion: 0.2.16
-    created: "2026-12-08T13:40:06.067246426Z"
+    created: "2026-12-09T14:02:41.556990137Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: f2b268960e5f27f40013b65771b3ae9c433e30493a66e2b230289809ac8e5a2e
@@ -279,7 +302,7 @@ entries:
     version: 0.2.16
   - apiVersion: v2
     appVersion: 0.2.15
-    created: "2026-12-08T13:40:06.066489388Z"
+    created: "2026-12-09T14:02:41.555589134Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: 0721f01f89107d937429bd1b07ed60236d3633e1469bf4a489c843c78524d3fd
@@ -302,7 +325,7 @@ entries:
     version: 0.2.15
   - apiVersion: v2
     appVersion: 0.2.14
-    created: "2026-12-08T13:40:06.065809034Z"
+    created: "2026-12-09T14:02:41.554847444Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: 15001a379b2a5b5006156166cc038903d1ba6dcbe3127e87ba121ed5e38596ad
@@ -325,7 +348,7 @@ entries:
     version: 0.2.14
   - apiVersion: v2
     appVersion: 0.2.13
-    created: "2026-12-08T13:40:06.065082174Z"
+    created: "2026-12-09T14:02:41.554203189Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: 9eb900184f55f166cc862e0033fba7dbcef360a9c1cd0967a8fcd1ca20db31e7
@@ -348,7 +371,7 @@ entries:
     version: 0.2.13
   - apiVersion: v2
     appVersion: 0.2.12
-    created: "2026-12-08T13:40:06.064338712Z"
+    created: "2026-12-09T14:02:41.553595121Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: 3f3a9d51b3db8c195ab9a9122265b64190f7053dad15e9d1c5ef749a2280c5ff
@@ -371,7 +394,7 @@ entries:
     version: 0.2.12
   - apiVersion: v2
     appVersion: 0.2.11
-    created: "2026-12-08T13:40:06.063615166Z"
+    created: "2026-12-09T14:02:41.552933763Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: b8e11c1abdf916ea317f57286020957fc0ebd515d5391b73903314b26ff1496c
@@ -394,7 +417,7 @@ entries:
     version: 0.2.11
   - apiVersion: v2
     appVersion: 0.2.10
-    created: "2026-12-08T13:40:06.062912149Z"
+    created: "2026-12-09T14:02:41.552281463Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: 242daed3f39e4e1ff4fc61ed6863c6823b5c3e0e4a3a972376bc0f339f4264bb
@@ -417,7 +440,7 @@ entries:
     version: 0.2.10
   - apiVersion: v2
     appVersion: 0.2.9
-    created: "2026-12-08T13:40:06.084580586Z"
+    created: "2026-12-09T14:02:41.57156203Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: a02830860183ca9c693099b35503afe249f04901185fe0a1af8438a385a455c3
@@ -440,7 +463,7 @@ entries:
     version: 0.2.9
   - apiVersion: v2
     appVersion: 0.2.8
-    created: "2026-12-08T13:40:06.083879844Z"
+    created: "2026-12-09T14:02:41.570879642Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: 0b1a290fd47f24d398bf90393bdd359e6ca8e65e473845533dd440f0149d303a
@@ -463,7 +486,7 @@ entries:
     version: 0.2.8
   - apiVersion: v2
     appVersion: 0.2.7
-    created: "2026-12-08T13:40:06.083175326Z"
+    created: "2026-12-09T14:02:41.570282806Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: 678de94cfd51b8c8609099b8035d76c8ab098ed8a92af168f546fab5a4e67c25
@@ -486,7 +509,7 @@ entries:
     version: 0.2.7
   - apiVersion: v2
     appVersion: 0.2.5
-    created: "2026-12-08T13:40:06.082569572Z"
+    created: "2026-12-09T14:02:41.569650584Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: 27f66eb6694205053639a086b9c6c9031c1ca12bf203d6bdd57b0864256c75ea
@@ -509,7 +532,7 @@ entries:
     version: 0.2.5
   - apiVersion: v2
     appVersion: 0.2.4
-    created: "2026-12-08T13:40:06.081934595Z"
+    created: "2026-12-09T14:02:41.569005927Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: b43acabd23ae59adb07b90a204e2074b68a0b2a2bc854591e9ad4098e87c8e94
@@ -532,7 +555,7 @@ entries:
     version: 0.2.4
   - apiVersion: v2
     appVersion: 0.2.3
-    created: "2026-12-08T13:40:06.081264881Z"
+    created: "2026-12-09T14:02:41.568189337Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: b05e9b39ccd4f2baec4943bc2a2776d8851ff69bc2ff75cd7dd13f9ca4649e04
@@ -555,7 +578,7 @@ entries:
     version: 0.2.3
   - apiVersion: v2
     appVersion: 0.2.2
-    created: "2026-12-08T13:40:06.072872279Z"
+    created: "2026-12-09T14:02:41.560883482Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: 0de9a7676691d727067fb5ea2b90bbcfaf35413575e51c39805b1bec170f21ad
@@ -578,7 +601,7 @@ entries:
     version: 0.2.2
   - apiVersion: v2
     appVersion: 0.2.1
-    created: "2026-12-08T13:40:06.062107321Z"
+    created: "2026-12-09T14:02:41.551589998Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: b0448d1fcaa9e8afd21f1605d082851431849b476fa65b2d063d7d121134f36d
@@ -601,7 +624,7 @@ entries:
     version: 0.2.1
   - apiVersion: v2
     appVersion: 0.2.0
-    created: "2026-12-08T13:40:06.061446335Z"
+    created: "2026-12-09T14:02:41.55088074Z"
     description: A Kubernetes operator that turns one Mosquitto custom resource into
       an Eclipse Mosquitto deployment
     digest: 034341308db010faea63d9648044a52b01978e6cf0a557be439577f8a0e35d96
@@ -624,7 +647,7 @@ entries:
     version: 0.2.0
   - apiVersion: v2
     appVersion: 0.1.8
-    created: "2026-12-08T13:40:06.060705737Z"
+    created: "2026-12-09T14:02:41.550277542Z"
     description: A Kubernetes operator for provisioning highly available Mosquitto
       MQTT brokers
     digest: 06d10ccbf4092e25cbce899a7c3ade3ed3798ce4a43f5c438c595d6e025f8c18
@@ -647,7 +670,7 @@ entries:
     version: 0.1.8
   - apiVersion: v2
     appVersion: 0.1.7
-    created: "2026-12-08T13:40:06.060153997Z"
+    created: "2026-12-09T14:02:41.549783159Z"
     description: A Kubernetes operator for provisioning highly available Mosquitto
       MQTT brokers
     digest: 4da76af7e654a2fde99fca713ded435ea89175bbccc105c9de2b38c7a4d6934c
@@ -670,7 +693,7 @@ entries:
     version: 0.1.7
   - apiVersion: v2
     appVersion: 0.1.6
-    created: "2026-12-08T13:40:06.059551941Z"
+    created: "2026-12-09T14:02:41.549256886Z"
     description: A Kubernetes operator for provisioning highly available Mosquitto
       MQTT brokers
     digest: 337e4f771cfc26ac25cee378b6823559cdd5e83c67c49e83e14b8f40c0b5b337
@@ -693,7 +716,7 @@ entries:
     version: 0.1.6
   - apiVersion: v2
     appVersion: 0.1.5
-    created: "2026-12-08T13:40:06.058977107Z"
+    created: "2026-12-09T14:02:41.548694015Z"
     description: A Kubernetes operator for provisioning highly available Mosquitto
       MQTT brokers
     digest: f119f663a4bd4a00ebca98ae84fbcab5b22a548cb05e477514e5516417447317
@@ -716,7 +739,7 @@ entries:
     version: 0.1.5
   - apiVersion: v2
     appVersion: 0.1.4
-    created: "2026-12-08T13:40:06.058459901Z"
+    created: "2026-12-09T14:02:41.548147933Z"
     description: A Kubernetes operator for provisioning highly available Mosquitto
       MQTT brokers
     digest: 41ffe7a93197e8f5cc0d37468270c58c89198cc83f14f57cdccec1bc3540e3b8
@@ -739,7 +762,7 @@ entries:
     version: 0.1.4
   - apiVersion: v2
     appVersion: 0.1.3
-    created: "2026-12-08T13:40:06.057874036Z"
+    created: "2026-12-09T14:02:41.547617052Z"
     description: A Kubernetes operator for provisioning highly available Mosquitto
       MQTT brokers
     digest: ea065bbe980925c0dc8caef56565f7eddf74c1297dff9761c27726c897c45968
@@ -762,7 +785,7 @@ entries:
     version: 0.1.3
   - apiVersion: v2
     appVersion: 0.1.2
-    created: "2026-12-08T13:40:06.057270537Z"
+    created: "2026-12-09T14:02:41.547082995Z"
     description: A Kubernetes operator for provisioning highly available Mosquitto
       MQTT brokers
     digest: 300127538a1a8792031985cd7a5e668e08827516e5f045aeaa6b9164a7db46ff
@@ -785,7 +808,7 @@ entries:
     version: 0.1.2
   - apiVersion: v2
     appVersion: 0.1.1
-    created: "2026-12-08T13:40:06.056674343Z"
+    created: "2026-12-09T14:02:41.546561251Z"
     description: A Kubernetes operator for provisioning highly available Mosquitto
       MQTT brokers
     digest: a1ccf3647eb17b5b5b30ba2fe61a6d30fd72fa917e96d57a9da446dbfd39e7c3
@@ -808,7 +831,7 @@ entries:
     version: 0.1.1
   - apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-12-08T13:40:06.055784975Z"
+    created: "2026-12-09T14:02:41.545899511Z"
     description: A Kubernetes operator for provisioning highly available Mosquitto
       MQTT brokers
     digest: 2da98374ca4b13d46f3735d822bb787aa360ab96b7b5b20388e9ef96cce5301e
@@ -829,4 +852,4 @@ entries:
     urls:
     - https://guided-traffic.github.io/mosquitto-operator/mosquitto-operator-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-08T13:40:06.054010036Z"
+generated: "2026-12-09T14:02:41.543718176Z"
