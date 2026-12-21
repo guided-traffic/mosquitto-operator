@@ -136,7 +136,7 @@ The `customManagers` entry in [`renovate.json`](../../renovate.json) whose descr
 anchors on the `renovate:` comment line. Both copies therefore land in one pull request. That
 matters because of D3: a manager that moved only one would open a pull request that is red by
 construction. *(Amended 2026-10-05:)* A **minor** update of the pin waits for a human: a
-packageRule after the general `custom.regex` automerge rule matches `eclipse-mosquitto` with
+packageRule matches `eclipse-mosquitto` with
 `matchUpdateTypes: ["minor"]`, sets `automerge: false` and the label `broker-image`, because the
 operator ships `DefaultImage` as the broker of every `Mosquitto` that names no image — a new minor
 reaches every installation with the next operator release. Patch and digest updates stay

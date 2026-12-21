@@ -2,8 +2,9 @@
 
 ## Status
 
-Accepted. Date: 2026-10-12. The call is the maintainer's, made on 2026-10-12 after three options
-were put to them: keep `rebaseWhen: "conflicted"` and document the manual recovery, switch to
+Accepted, amended 2026-12-21 (D6 and D7: every update type automerges, npm and majors included;
+D4 lists what still waits). Date: 2026-10-12. The call is the maintainer's, made on 2026-10-12 after
+three options were put to them: keep `rebaseWhen: "conflicted"` and document the manual recovery, switch to
 `"auto"` alone, or `"auto"` together with required checks on `main` (this record).
 
 **Implemented in this change:** `"rebaseWhen": "auto"` in [`renovate.json`](../../renovate.json),
@@ -41,6 +42,20 @@ on a pull request with a requirement still open.
 changed, and it had not. If the bypass does not work, the next release that changes the badge
 fails in the `prepare` step of `@semantic-release/git`, before its tag, as a red
 `Semantic Release` job on `main`; the rule suite of that push then shows `bypass` or `fail`.
+
+**Amended 2026-12-21 — green is enough for every update.** The maintainer asked that Renovate merge
+on its own whenever the pipeline passed. Six of the seven pull requests open that day had no
+automerge: four majors, and two npm patches that no rule covered. Five of those six were green;
+the oldest had been opened on 2026-11-16. **Implemented in `renovate.json`:** D6 and D7.
+**Verified by running** Renovate 45.46.0 locally (`--platform=local --dry-run=lookup`) against the `main` tree of that day,
+with the old file and with the new one: the same updates in the same branches, except that the new
+one no longer plans `renovate/npm-12.x`; and by evaluating both files with the same version's
+`applyPackageRules`: npm updates and every enabled major went from `automerge: false` to `true`, a
+minor of `eclipse-mosquitto` stayed `false`. **Verified with npm 11.21.3** on the same tree:
+`semantic-release` 26.0.1 to 26.0.3 leaves the lock file without
+`@semantic-release/commit-analyzer@14.0.0` after one `npm install --package-lock-only`, which is what
+`npm ci` refused on that pull request, and complete after a second one. **Not yet observed:** a
+major or an npm update merged by GitHub under the new file.
 
 ## Context
 
@@ -93,9 +108,9 @@ bypass: a direct push to `main` is refused for them as for anyone. An admin who 
 or disables the ruleset — an audited action, not a silent one.
 
 **D4 — `"rebaseWhen": "auto"`.** A branch that automerges is rebuilt when it falls behind `main`;
-one that waits for a human — majors, minors of the broker image, npm, and any branch a human has
-pushed to — only when it conflicts. With D1 a green automerge branch has merged before it can fall
-behind, so what the nightly run rebuilds is red or pending, now on the current `main`.
+one that waits for a human — minors of the broker image, and any branch a human has pushed to —
+only when it conflicts. *(Amended 2026-12-21: majors and npm were on that list until D6.)* With D1 a
+green automerge branch has merged before it can fall behind, so what the nightly run rebuilds is red or pending, now on the current `main`.
 
 **D5 — The required list is part of the pipeline.** A job added to, renamed in or removed from
 [`release.yml`](../../.github/workflows/release.yml) is checked against D2 before it merges:
@@ -104,8 +119,29 @@ waits on it until the ruleset is edited; a new job is not required until it is a
 written down in [ci-and-release.md](../developer/ci-and-release.md#what-reaches-main) and in
 [adding-things.md](../developer/adding-things.md#a-ci-job).
 
+**D6 — Automerge is the default, and an exception is written down.** *(Added 2026-12-21.)*
+`"automerge": true` stands at the top of [`renovate.json`](../../renovate.json) and covers every
+manager and every update type, majors included. It replaces twelve per-manager rules, an opt-in
+list that left out every manager nobody had added, npm among them. A major carries the label
+`major-update`, so that it can be found afterwards. One exception stays: a minor of the broker image
+waits for a human, because the pin is the default broker of every installation ([ADR 0007](0007-one-broker-image-pin-and-why-not-the-openssl-tag.md)
+D4), and its majors are not offered at all.
+
+**D7 — The lock file is written by the npm that reads it, in two passes.** *(Added 2026-12-21.)*
+`constraints.npm` names the npm that ships with the Node LTS the release jobs run. It is not a
+dependency, so Renovate does not move it (`enabled: false` for `npm` of the `renovate-config`
+manager): no check covers it, and the pull request that moved it to 12 was green although npm
+12.2.3 cannot write this lock file (`EALLOWREMOTE`, npm/cli#9800). It moves by hand when that Node
+ships another major. `npmInstallTwice` runs the install a second time, because npm 11 can leave a
+package out of the lock file in the first pass.
+
 ## Consequences
 
+* **A major merges unread, and for part of the tree green says little** (since D6). No check of a
+  pull request runs `build.yml`, `renovate.yml` or the `semantic-release` job, so an update of an
+  action used only there, or of `@semantic-release/git` and `@semantic-release/github`, is first
+  exercised on `main`: by the next release or the next nightly run. Such a break shows as a red run
+  there, not on the pull request.
 * **Renovate pull requests merge within minutes of turning green**, day or night. Nobody reads
   them more than before; the automerged action, module and image updates of
   [H-9](../security/ci-and-supply-chain.md#h-9) arrive sooner.
@@ -157,8 +193,27 @@ start a wave of pull requests on runners that serialise.
 Would keep direct pushes to `main` open for the maintainer. Not taken: the maintainer chose
 "direct pushes refused" and editing the ruleset is the way out that leaves a trace.
 
+### For D6: majors keep waiting for a human
+
+The rule until 2026-12-21, for the reason in the Consequences above. Dropped on the maintainer's
+instruction that a passed pipeline is enough; four of them were waiting that day.
+
+### For D6: a waiting period, `minimumReleaseAge`
+
+Holds an update back until the release is some days old, so a withdrawn or malicious one is never
+proposed. It costs those days on every update, security fixes in the ordinary flow included. Not
+set; it is the setting to add if [H-9](../security/ci-and-supply-chain.md#h-9) is to be narrowed
+without a human in the path.
+
+### For D7: npm 12 with `allow-remote=all`
+
+Lets npm 12 write the lock file. It would be written by another npm than the one that reads it, and
+the flag switches off a protection of npm 12. Rejected.
+
 ## Residual risks
 
+* **Action majors and the release plugins reach the jobs that hold credentials without review**
+  (D6) — [H-9](../security/ci-and-supply-chain.md#h-9).
 * **The app pushes to `main` past every check** (D3), and whoever holds `APP_PRIVATE_KEY` holds
   that. Before this change `main` had no rule at all, so nothing is lost; it is now written down
   ([H-21](../security/ci-and-supply-chain.md#h-21)).
