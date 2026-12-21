@@ -2,8 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    ":semanticCommits",
-    ":automergeDigest"
+    ":semanticCommits"
   ],
   "schedule": [
     "at any time"
@@ -12,6 +11,7 @@
   "labels": [
     "dependencies"
   ],
+  "automerge": true,
   "platformAutomerge": true,
   "automergeType": "pr",
   "automergeStrategy": "squash",
@@ -25,9 +25,29 @@
   },
   "postUpdateOptions": [
     "gomodTidy",
-    "gomodUpdateImportPaths"
+    "gomodUpdateImportPaths",
+    "npmInstallTwice"
   ],
   "packageRules": [
+    {
+      "description": "Majors automerge like everything else once the checks main requires are green (docs/adr/0015 D6); the label is what makes one findable afterwards.",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "addLabels": [
+        "major-update"
+      ]
+    },
+    {
+      "description": "The npm constraint above is not a dependency: it names the npm that ships with the Node LTS the release jobs run, so the lock file is written by the npm that reads it. It moves by hand when that Node ships another major. No check covers it, so a pull request that moves it is green and still wrong: npm 12.2.3 refuses to write this lock file (EALLOWREMOTE, npm/cli#9800, observed on 2026-12-21).",
+      "matchManagers": [
+        "renovate-config"
+      ],
+      "matchDepNames": [
+        "npm"
+      ],
+      "enabled": false
+    },
     {
       "description": "Go version: group all Go version updates together to keep them in sync (go.mod, Containerfile, GO_VERSION in .github/workflows/*.yml, the go-x.y-blue badge in .github/release-template.hbs). All four have a customManager below; hack/verify-ci-references.mjs proves none of them has gone inert.",
       "matchDatasources": [
@@ -48,31 +68,6 @@
       "groupSlug": "go-version"
     },
     {
-      "description": "Go version: automerge minor and patch updates after CI passes",
-      "matchDatasources": [
-        "golang-version"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch"
-      ],
-      "automerge": true
-    },
-    {
-      "description": "Go version: require manual review for major updates",
-      "matchDatasources": [
-        "golang-version"
-      ],
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "automerge": false,
-      "labels": [
-        "dependencies",
-        "major-update"
-      ]
-    },
-    {
       "description": "Go modules: enable updates for indirect dependencies so transitive security patches (e.g. golang.org/x/net via govulncheck) land without waiting for a direct require to bump",
       "matchManagers": [
         "gomod"
@@ -81,39 +76,6 @@
         "indirect"
       ],
       "enabled": true
-    },
-    {
-      "description": "Go modules: automerge minor and patch updates after CI passes",
-      "matchManagers": [
-        "gomod"
-      ],
-      "matchDepTypes": [
-        "require",
-        "indirect"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "digest"
-      ],
-      "automerge": true
-    },
-    {
-      "description": "Go modules: require manual review for major updates on direct requires",
-      "matchManagers": [
-        "gomod"
-      ],
-      "matchDepTypes": [
-        "require"
-      ],
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "automerge": false,
-      "labels": [
-        "dependencies",
-        "major-update"
-      ]
     },
     {
       "description": "Go modules: never open major PRs for indirect deps. Module-path bumps (/v2 -> /v3) cannot be auto-applied without a direct importer, so go mod tidy resets the indirect line to the MVS minimum and Renovate keeps re-opening the same downgrade PR (e.g. gomodules.xyz/jsonpatch/v2). Major updates land via the parent direct dependency.",
@@ -142,32 +104,6 @@
       "enabled": false
     },
     {
-      "description": "Docker base images (non-Go): automerge minor and patch updates",
-      "matchManagers": [
-        "dockerfile"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "digest"
-      ],
-      "automerge": true
-    },
-    {
-      "description": "Docker base images: require manual review for major updates",
-      "matchManagers": [
-        "dockerfile"
-      ],
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "automerge": false,
-      "labels": [
-        "dependencies",
-        "major-update"
-      ]
-    },
-    {
       "description": "The golang build image belongs to the Go version group alone (docs/adr/0003). The dockerfile manager reads the same FROM golang:<version>-alpine line of the Containerfile as the customManager that moves it with the other Go version sites, but through the docker datasource, outside the group: on 2026-10-09 it opened its own pull request for that line next to the grouped one. The customManager stays the only owner of the line.",
       "matchManagers": [
         "dockerfile"
@@ -176,59 +112,6 @@
         "golang"
       ],
       "enabled": false
-    },
-    {
-      "description": "GitHub Actions: automerge minor and patch updates",
-      "matchManagers": [
-        "github-actions"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "digest"
-      ],
-      "automerge": true
-    },
-    {
-      "description": "GitHub Actions: require manual review for major updates. A major bump is by definition a behaviour change, and these actions execute on the self-hosted runners - on a push to main inside jobs that hold DOCKERHUB_PAT, or APP_PRIVATE_KEY and the GitHub App token minted from it. Green CI does not tell us what else the new major does, so it is read before it merges. Minor, patch and digest updates stay automerged above.",
-      "matchManagers": [
-        "github-actions"
-      ],
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "automerge": false,
-      "labels": [
-        "dependencies",
-        "major-update"
-      ]
-    },
-    {
-      "description": "Helm charts: automerge minor and patch updates",
-      "matchManagers": [
-        "helm-values",
-        "helmv3"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch"
-      ],
-      "automerge": true
-    },
-    {
-      "description": "Helm charts: require manual review for major updates",
-      "matchManagers": [
-        "helm-values",
-        "helmv3"
-      ],
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "automerge": false,
-      "labels": [
-        "dependencies",
-        "major-update"
-      ]
     },
     {
       "description": "Mosquitto test image: keep the pin on the 2.x line. The generated mosquitto.conf, the config and data paths and the image tool check all assume the 2.x layout, so moving to a future major is a decision, not a dependency update.",
@@ -241,19 +124,7 @@
       "allowedVersions": "<3"
     },
     {
-      "description": "Makefile-pinned Go tools (custom regex manager): automerge minor and patch updates",
-      "matchManagers": [
-        "custom.regex"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "digest"
-      ],
-      "automerge": true
-    },
-    {
-      "description": "Mosquitto broker image: minor updates wait for a human. The operator ships builder.DefaultImage as the default broker of every Mosquitto in every cluster, so a new minor reaches every installation with the next operator release; it is read before it merges (docs/adr/0007). Patch and digest updates stay automerged by the rule above. This rule comes after that one because later packageRules win.",
+      "description": "Mosquitto broker image: minor updates wait for a human. The operator ships builder.DefaultImage as the default broker of every Mosquitto in every cluster, so a new minor reaches every installation with the next operator release; it is read before it merges (docs/adr/0007). The one exception to the automerge set at the top of this file; patch and digest updates of the image follow it.",
       "matchManagers": [
         "custom.regex"
       ],
@@ -267,20 +138,6 @@
       "labels": [
         "dependencies",
         "broker-image"
-      ]
-    },
-    {
-      "description": "Makefile-pinned Go tools (custom regex manager): require manual review for major updates",
-      "matchManagers": [
-        "custom.regex"
-      ],
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "automerge": false,
-      "labels": [
-        "dependencies",
-        "major-update"
       ]
     },
     {

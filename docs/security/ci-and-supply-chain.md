@@ -119,11 +119,14 @@ Live, and narrower than it was. Every third-party action outside the `actions/*`
 `softprops/action-gh-release` in `build.yml`, `renovatebot/github-action` in `renovate.yml` — so
 a moved tag or branch upstream no longer reaches the runners on its own. Trivy is no action any
 more and runs unpinned by decision ([H-22](#h-22)). What is left:
-[`renovate.json`](../../renovate.json) automerges GitHub Actions minor, patch and digest updates
-once CI passes, so a new upstream release of a pinned action still lands without a human reading
-it — since 2026-10-12 within minutes of its checks passing, through GitHub auto-merge, rather than
-at the next Renovate run. Also left: the four first-party and vendor namespaces stay on tag
-references, trusted because their tags are protected upstream —
+[`renovate.json`](../../renovate.json) automerges every GitHub Actions update once CI passes — since
+2026-12-21 majors too — and the npm packages of the release toolchain, so a new upstream release of
+a pinned action still lands without a human reading it, within minutes of its checks passing
+([ADR 0015](../adr/0015-a-renovate-pull-request-merges-when-its-checks-pass-and-one-left-behind-is-rebuilt.md)
+D6). Those checks do not run `build.yml`, `renovate.yml` or the `semantic-release` job: an action or
+plugin used only there runs for the first time on `main`, beside the credentials. No waiting period
+(`minimumReleaseAge`) is set, so a malicious release has no days in which to be withdrawn first.
+Also left: the four first-party and vendor namespaces stay on tag references, trusted because their tags are protected upstream —
 `docker/login-action@v4` in jobs that then hold `DOCKERHUB_PAT`, and
 `actions/create-github-app-token@v3`, the one step that receives `APP_PRIVATE_KEY` itself. The
 actions run in jobs that hold `DOCKERHUB_PAT`, or `APP_PRIVATE_KEY` and the app token minted from

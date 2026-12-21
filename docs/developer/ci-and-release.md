@@ -188,10 +188,8 @@ footer is a major ([conventions.md](conventions.md)).
 `package.json` pins `semantic-release`, `@semantic-release/git`, `@semantic-release/github` and
 the `conventionalcommits` preset, never the commit analyzer, the notes generator or
 `conventional-changelog-writer`: semantic-release loads its plugins from the project root, so a
-root pin shadows the versions it brings. Those are `@semantic-release/commit-analyzer`
-14.0.0-beta.5 and `@semantic-release/release-notes-generator` 15.0.0-beta.4 with writer 9.3.0,
-the writer the `conventionalcommits` 10 preset renders through; a root pin of generator 14 loads
-writer 8, and `release-tooling` fails on it ([ADR 0010](../adr/0010-a-check-is-not-a-check-until-it-has-failed-on-purpose.md)
+root pin shadows the versions it brings. It brings a notes generator with writer 9, the writer the
+`conventionalcommits` 10 preset renders through; a root pin of generator 14 loads writer 8, and `release-tooling` fails on it ([ADR 0010](../adr/0010-a-check-is-not-a-check-until-it-has-failed-on-purpose.md)
 amendment of 2026-12-07). `npm ls conventional-changelog-writer --all` shows one version.
 
 The release-notes template states that a release is cut only after "unit, integration and E2E
@@ -242,29 +240,35 @@ when the job ends.
 
 [`renovate.json`](../../renovate.json), in short:
 
-- **Automerge** (`platformAutomerge`, squash) for minor and patch updates of Go modules, the Go
-  version, Docker base images, GitHub Actions, Helm and the custom-regex pins, and for digest
-  updates (the `:automergeDigest` preset and the per-manager rules). GitHub merges such a pull
-  request the moment the checks `main` requires have passed ([What reaches
-  `main`](#what-reaches-main)), not in a Renovate run. **npm has no rule**,
-  so the release tooling in `package.json` — which runs in the release job with the app token —
-  waits for a human at every update type.
+- **Automerge is the default** (`"automerge": true` at the top, `platformAutomerge`, squash), for
+  every manager and every update type, majors included
+  ([ADR 0015](../adr/0015-a-renovate-pull-request-merges-when-its-checks-pass-and-one-left-behind-is-rebuilt.md)
+  D6). GitHub merges the pull request the moment the checks `main` requires have passed ([What
+  reaches `main`](#what-reaches-main)), not in a Renovate run. A major carries the label
+  `major-update`. The one exception is a minor of the broker image, below.
+- **What a green pull request does not prove:** no check runs `build.yml`, `renovate.yml` or the
+  `semantic-release` job. An update of an action used only there, or of `@semantic-release/git` and
+  `@semantic-release/github`, is first exercised on `main`; when a release or the nightly Renovate
+  run turns red, the last merged update of those is the first thing to look at.
 - **Lock files are written with npm 11** (`constraints.npm: "^11"`), the npm that Node 26 ships and
   the release jobs run. Without it Renovate installs the newest npm; npm 12's default
   `allow-remote=none` refuses the registry tarball of any package that declares
   `bundleDependencies` under `--package-lock-only` (npm/cli#9800), and `semantic-release` 26 brings
   `npm` 12 itself, which does. The semantic-release 26 pull request kept the old
-  `package-lock.json` for that reason (`EALLOWREMOTE`), and `npm ci` refused it.
+  `package-lock.json` for that reason (`EALLOWREMOTE`), and `npm ci` refused it. Seen again with
+  npm 12.2.3 on 2026-12-21. Renovate does not move the constraint (disabled for `npm` of the
+  `renovate-config` manager): no check covers it, so that pull request was green and wrong. Move it
+  by hand when the Node LTS ships another npm major.
+- **`npmInstallTwice`**: npm 11 can leave a package out of the lock file in one pass. The update
+  to `semantic-release` 26.0.3 lost `@semantic-release/commit-analyzer` that way, and `npm ci`
+  refused the lock file; a second pass completes it.
 - **`rebaseWhen: "auto"`**: an automerge branch that fell behind `main` is rebuilt in the next
   run — by then it is red or pending, since a green one has merged; a branch that waits for a
   human, or that a human pushed to, is rebuilt only when it conflicts. A red `main` fixed during
   the day therefore does not leave the open pull requests red behind it
   ([ADR 0015](../adr/0015-a-renovate-pull-request-merges-when-its-checks-pass-and-one-left-behind-is-rebuilt.md)).
-- **Every major waits for a human**, labelled `major-update`. Majors of *indirect* Go modules are
-  disabled outright: a module-path bump cannot apply without a direct importer, and `go mod tidy`
-  would keep resetting it. GitHub Actions majors are read before they merge because those actions
-  execute on the self-hosted runners in jobs that hold `DOCKERHUB_PAT`, or `APP_PRIVATE_KEY` and
-  the token minted from it.
+- **Majors of *indirect* Go modules are disabled outright**: a module-path bump cannot apply
+  without a direct importer, and `go mod tidy` would keep resetting it.
 - **An untagged indirect Go module never moves on its own** (`digest` updates of `indirect`
   disabled): its pseudo-version is pinned by the direct dependency that needs it. Moving
   `k8s.io/kube-openapi` past the commit `k8s.io/apimachinery` asked for left the Kubernetes group

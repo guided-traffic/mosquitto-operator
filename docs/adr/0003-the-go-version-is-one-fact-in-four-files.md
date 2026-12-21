@@ -28,6 +28,9 @@ files is marked there. **Verified by running** Renovate 44.149.1 locally (`--pla
 `renovate/golang-1.x` next to `renovate/go-version`; with the new one only `renovate/go-version`,
 moving all four sites.
 
+**Amended 2026-12-21:** a major Go version automerges like any other update (D2), because automerge
+became the default for the whole repository.
+
 **Verified by reading, in this tree:** [`go.mod`](../../go.mod) line 3 (`go <version>`),
 [`Containerfile`](../../Containerfile) line 2 (`FROM golang:<version>-alpine AS builder`),
 [`.github/workflows/build.yml`](../../.github/workflows/build.yml) and
@@ -120,10 +123,12 @@ GitHub workflow) and `[4]` (the release-template badge). `customManagers[0]` (Ma
 whose `matchDatasources` is `golang-version` sets `"groupName": "Go version"` and
 `"groupSlug": "go-version"`. A second rule pulls `gomod` packages matching
 `"/^golang\\.org\\/x\\//"` into the same group, on the stated reason that `govulncheck` should see a
-consistent set. **The group is what makes the four locations one change**, and the automerge
-rule below is why the grouping has to be right rather than approximately right: `minor` and
-`patch` updates on `golang-version` carry `"automerge": true`, so a partially populated group
-merges itself. Only `major` requires review.
+consistent set. **The group is what makes the four locations one change**, and automerge is why the
+grouping has to be right rather than approximately right: a partially populated group merges
+itself. *(Amended 2026-12-21: automerge is the default for every update type, a Go major included;
+until then `minor` and `patch` carried their own rule and a major waited for review —
+[ADR 0015](0015-a-renovate-pull-request-merges-when-its-checks-pass-and-one-left-behind-is-rebuilt.md)
+D6.)*
 
 **D3 — A new place that names the Go version arrives together with its `customManager`, in the
 same change.** A file added without one is not "not yet automated", it is a fifth copy of a
